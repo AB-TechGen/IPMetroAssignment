@@ -9,12 +9,6 @@ def get_next_metro_time(current_time, station_name):
         return 'No service available'
 
 
-    if 480 <= now_minutes < 600 or 1020 <= now_minutes < 1140: # Calc frequency acc to peak hours
-        freq = 4
-    else:
-        freq = 8
-
-
     first_arrival = start_minutes # Calc first arrival for given station
     for line in data:
         if line[1] == station_name:
@@ -29,10 +23,16 @@ def get_next_metro_time(current_time, station_name):
         return f'{h:02d}:{m:02d}'
     
     else: # if given time is after first arrival, then we calculate
-        first_arrival = first_arrival
-        diff = now_minutes - first_arrival
-        k = diff // freq + 1
-        next_arrival = first_arrival + k * freq
+        t = first_arrival
+        while t < now_minutes:
+            if 476 <= t < 596 or 1016 <= t < 1136: # Calc frequency acc to peak hours
+                freq = 4
+            else:
+                freq = 8
+
+            t += freq
+
+        next_arrival = t
 
         h = next_arrival // 60
         m = next_arrival % 60
@@ -40,7 +40,8 @@ def get_next_metro_time(current_time, station_name):
 
 
 def _test():
-    print(get_next_metro_time('06:17', 'Dwarka'))
+    print(get_next_metro_time('08:03', 'Dwarka Sector 11'))
+    print(get_next_metro_time('08:00', 'Dwarka Sector 11'))
 
 _test()
 
