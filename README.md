@@ -7,9 +7,11 @@ A Python-based project that calculates the fastest route between two Delhi Metro
 ## Features
 
 * Determines next arriving metro according to station and current time
+* Considers peak and off-peak frequency
 * Identifies interchange stations (if any)
 * Calculates shortest path using your station data
-* Estimates total travel time
+* Estimates total travel time 
+* Includes estimated fare calculation
 * Simple terminal-based input/output
 
 ---
@@ -48,9 +50,10 @@ Estimated Travel Time: 32 minutes
 ## Project Structure
 
 ```
-journey_planner/
-│── data.py                # Contains station/line data
-│── journey_planner.py     # Main route logic
+IPMetroAssignment/
+│── __main__.py            # Main route logic
+│── data.py                # Computes station and line data from text file
+│── metro_data.txt         # Contains entire metro data
 │── README.md              # Project documentation
 
 ```
@@ -64,6 +67,26 @@ journey_planner/
 * Checks if an interchange is needed
 * Applies your custom interchange logic and travel time rules
 * Prints a clean route summary
+
+---
+
+## Assumptions
+
+* Considers the stretch from Yamuna Bank to Vaishali as separate metro line (as per DMRC)
+DMRC Considers Blue Line Extension (Yamuna Bank -> Vaishali) as Line 4 and the other stations of the main Blue Line as Line 3
+
+* Considers Yamuna Bank as an interchange station
+* Considers that there are sufficient metros for consistently supplying at required frequency
+
+---
+
+## Data Sources
+
+(DMRC Website)[https://delhimetrorail.com]
+(Blue Line)[https://delhimetrorail.com/line/LN3]
+(Blue Line Extention)[https://delhimetrorail.com/line/LN4]
+(Magenta Line)[https://delhimetrorail.com/line/LN8]
+(Delhi Metro Map)[https://delhimetrorail.com/network_map]
 
 ---
 
