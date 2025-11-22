@@ -1,5 +1,6 @@
 from data import data, line3, line4, line8
 
+# Computational Functions
 def str_to_min(str1):
     minutes = int(str1[:2]) * 60 + int(str1[3:])
     return minutes
@@ -110,7 +111,7 @@ def get_next_metro_time(current_time, station_name, line, reverse=False):
         return min_to_str(next_arrival)
 
 
-def journey_planner(current_time, current_station, final_station):
+def journey_planner(current_time, current_station, final_station, isNext=False): 
     for stn in data: # Finding the metro line(s)  for both current & final stations
         if stn[1] == current_station:
             curr_line = stn[0]
@@ -123,7 +124,7 @@ def journey_planner(current_time, current_station, final_station):
             'Line4':line4,
             'Line8':line8
         }
-    print(f'Start at {current_station} ({curr_line})')
+    print(colour_text(f'Start at {current_station} ({curr_line})', 'magenta'))
 
     if curr_line == final_line: # No Interchange (Same line)
         line_data = lines[curr_line]
@@ -132,12 +133,14 @@ def journey_planner(current_time, current_station, final_station):
         # Next metro at current station
         now_minutes = str_to_min(current_time)
         wait_time = str_to_min(next_arrival) - now_minutes
-        print(f'Next metro will arrive at {next_arrival}')
-        print('Stay on the same line. No interchange')
+        print(colour_text(f'Next metro will arrive at {next_arrival}', 'magenta'))
+        if isNext: # Acts like get_next_metro_time()
+            return 
+        print(colour_text('Stay on the same line. No interchange', 'green'))
 
         time = travel_time(line_data, current_station, final_station)
-        print(f'Estimated arrival time at {final_station} is {min_to_str(str_to_min(next_arrival) + time)}')
-        print(f'Total Travel Time is {wait_time + time}')
+        print(colour_text(f'Estimated arrival time at {final_station} is {min_to_str(str_to_min(next_arrival) + time)}', 'magenta'))
+        print(colour_text(f'Total Travel Time is {wait_time + time}', 'magenta'))
 
 
     else: # Interchange
@@ -165,36 +168,111 @@ def journey_planner(current_time, current_station, final_station):
         next_arrival = get_next_metro_time(current_time, current_station, lines[curr_line], reverse_first_leg)
         now_minutes = str_to_min(current_time)
         wait_time = str_to_min(next_arrival) - now_minutes
-        print(f'Next metro will arrive at {next_arrival}')
-        print(f'You will have to take 1 interchange at {best_interchange} for switching to {final_line}')
+        print(colour_text(f'Next metro will arrive at {next_arrival}', 'magenta'))
+        if isNext: # Acts like get_next_metro_time()
+            return
+        print(colour_text(f'You will have to take 1 interchange at {best_interchange} for switching to {final_line}', 'green'))
 
         arrival_at_ic = now_minutes + wait_time + travel_time(lines[curr_line], current_station, best_interchange)
-        print(f'Estimated arrival time at {best_interchange} is {min_to_str(arrival_at_ic)}')
+        print(colour_text(f'Estimated arrival time at {best_interchange} is {min_to_str(arrival_at_ic)}', 'magenta'))
 
         reverse_second_leg = detect_reverse(lines[final_line], best_interchange, final_station)
         next_board_from_ic = get_next_metro_time(min_to_str(arrival_at_ic + interchange_time), best_interchange, lines[final_line], reverse_second_leg)
-        print(f'Next metro on {final_line} will depart at {next_board_from_ic}')
+        print(colour_text(f'After interchange, next metro on {final_line} will depart at {next_board_from_ic}', 'magenta'))
 
         arrival_at_final_stn = str_to_min(next_board_from_ic) + travel_time(lines[final_line], best_interchange, final_station)
-        print(f'Estimated arrival time at {final_station} is {min_to_str(arrival_at_final_stn)}')
+        print(colour_text(f'Estimated arrival time at {final_station} is {min_to_str(arrival_at_final_stn)}', 'magenta'))
 
-        print(f'Total Travel Time is {wait_time + travel_time(lines[curr_line], current_station, best_interchange) + interchange_time + travel_time(lines[final_line], best_interchange, final_station)}')
+        print(colour_text(f'Total Travel Time is {wait_time + travel_time(lines[curr_line], current_station, best_interchange) + interchange_time + travel_time(lines[final_line], best_interchange, final_station)}', 'magenta'))
 
 
+# Display and User Interaction Functions
+def get_time():
+    while True:
+        time_input = input(colour_text("Enter time (HH:MM): ", 'blue')).strip()
+
+        if time_input.count(":") != 1: # Ensuring exactly one colon exists in input
+            print(colour_text("Invalid format- Use HH:MM (e.g., 08:07).", 'red'))
+            continue
+
+        h, m = time_input.split(":")
+        try: # Convert hours and minutes from string to integers
+            h, m = int(h), int(m)
+        except: # If hours and minutes are not given as numbers, ask for another input
+            print(colour_text('Hours and minutes should be numbers', 'red'))
+            continue
+
+        if not ((0 <= h <= 23) and (0 <= m <= 59)): # Validate hour and minute ranges
+            print(colour_text("Hours must be between 00 and 23 and Minutes must be between 00 and 59.", 'red'))
+            continue
+
+        return f"{h:02d}:{m:02d}"
+
+
+def get_station(input_statement): # Input statement should be a string
+    while True:
+        station_name = input(input_statement)
+        for stn in data:
+            if stn[1].lower() == station_name.lower():
+                return station_name.title()
+        else:
+            print(colour_text("Enter a station that's on either Blue or Magenta line in DMRC", 'red'))
+        
+
+def colour_text(text, colour="reset"):
+    colours = { # ANSI colour codes
+        "black": "\033[30m",
+        "red": "\033[31m",
+        "green": "\033[32m",
+        "yellow": "\033[33m",
+        "blue": "\033[34m",
+        "magenta": "\033[35m",
+        "cyan": "\033[36m",
+        "white": "\033[37m",
+        "orange": "\033[38;5;208m",
+        "reset": "\033[0m"
+    }
+
+    colour = colour.lower()
+    colour_code = colours[colour]
+    return f"{colour_code}{text}{colours['reset']}"
+
+
+def CLI():
+    current_time = get_time()
+    current_station = get_station(colour_text('Current Station: ', 'blue'))
+    final_station = get_station(colour_text('Final Station: ', 'blue'))
+
+    print(colour_text('''Which feature do you want to use today:
+          0) Exit
+          1) Next Metro Arrival Calculator
+          2) Journey Planner
+''', 'magenta'))
+    
+    while True:
+        feature = input(colour_text('Press the number corresponding to the feature you want to use: ', 'blue'))
+        if feature == '1':
+            journey_planner(current_time, current_station, final_station, True)
+        elif feature == '2':
+            journey_planner(current_time, current_station, final_station)
+        elif feature == '0':
+            print(colour_text('Thanks for using the DMRC Metro Route and Schedule Simulator', 'green'))
+            break
+        else:
+            print(colour_text("Please enter 1 or 2", 'orange'))
+            continue
+
+
+# Testing and Main Code
 def _test():
     try:
         journey_planner('08:30', 'Dwarka Mor', 'Okhla NSIC') 
-
-        #print('Testcases completed successfully')
+        journey_planner('08:07', 'Palam', 'Dwarka')
+        pass
 
     except AssertionError:
         print("AssertionError in one of the testcases")
 
 
-_test() # Testing
-
-    
-
-    
-
-    
+#_test() # Testing
+CLI()
