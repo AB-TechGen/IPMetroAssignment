@@ -1,84 +1,84 @@
-Line3,Dwarka Sector 21,Dwarka Sector 8,3,No,
-Line3,Dwarka Sector 8,Dwarka Sector 9,2,No,
-Line3,Dwarka Sector 9,Dwarka Sector 10,2,No,
-Line3,Dwarka Sector 10,Dwarka Sector 11,2,No,
-Line3,Dwarka Sector 11,Dwarka Sector 12,3,No,
-Line3,Dwarka Sector 12,Dwarka Sector 13,3,No,
-Line3,Dwarka Sector 13,Dwarka Sector 14,2,No,
-Line3,Dwarka Sector 14,Dwarka,2,No,
-Line3,Dwarka,Dwarka Mor,3,No,
-Line3,Dwarka Mor,Nawada,2,No,
-Line3,Nawada,Uttam Nagar West,2,No,
-Line3,Uttam Nagar West,Uttam Nagar East,2,No,
-Line3,Uttam Nagar East,Janakpuri West,3,No,
-Line3,Janakpuri West,Janakpuri East,2,Yes,Line8
-Line3,Janakpuri East,Tilak Nagar,3,No,
-Line3,Tilak Nagar,Subhash Nagar,2,No,
-Line3,Subhash Nagar,Tagore Garden,5,No,
-Line3,Tagore Garden,Rajouri Garden,2,No,
-Line3,Rajouri Garden,Ramesh Nagar,3,No,
-Line3,Ramesh Nagar,Moti Nagar,2,No,
-Line3,Moti Nagar,Kirti Nagar,3,No,
-Line3,Kirti Nagar,Shadipur,2,No,
-Line3,Shadipur,Patel Nagar,2,No,
-Line3,Patel Nagar,Rajendra Place,2,No,
-Line3,Rajendra Place,Karol Bagh,5,No,
-Line3,Karol Bagh,Jhandewalan,2,No,
-Line3,Jhandewalan,RK Ashram Marg,3,No,
-Line3,RK Ashram Marg,Rajiv Chowk,2,No,
-Line3,Rajiv Chowk,Barakhamba Road,2,No,
-Line3,Barakhamba Road,Mandi House,3,No,
-Line3,Mandi House,Supreme Court,3,No,
-Line3,Supreme Court,Indraprastha,2,No,
-Line3,Indraprastha,Yamuna Bank,5,No,
-Line4,Yamuna Bank,Laxmi Nagar,2,Yes,Line3
-Line4,Laxmi Nagar,Nirman Vihar,2,No,
-Line4,Nirman Vihar,Preet Vihar,2,No,
-Line4,Preet Vihar,Karkarduma,2,No,
-Line4,Karkarduma,Anand Vihar ISBT,2,No,
-Line4,Anand Vihar ISBT,Kaushambi,2,No,
-Line4,Kaushambi,Vaishali,2,No,
-Line4,Vaishali,,0,No,
-Line3,Yamuna Bank,Akshardham,2,Yes,Line4
-Line3,Akshardham,Mayur Vihar Phase 1,3,No,
-Line3,Mayur Vihar Phase 1,Mayur Vihar Extn,2,No,
-Line3,Mayur Vihar Extn,New Ashok Nagar,3,No,
-Line3,New Ashok Nagar,Noida Sector 15,3,No,
-Line3,Noida Sector 15,Noida Sector 16,2,No,
-Line3,Noida Sector 16,Noida Sector 18,2,No,
-Line3,Noida Sector 18,Botanical Garden,2,No,
-Line3,Botanical Garden,Golf Course,2,Yes,Line8
-Line3,Golf Course,Noida City Centre,2,No,
-Line3,Noida City Centre,Noida Sector 34,2,No,
-Line3,Noida Sector 34,Noida Sector 52,2,No,
-Line3,Noida Sector 52,Noida Sector 61,3,No,
-Line3,Noida Sector 61,Noida Sector 59,6,No,
-Line3,Noida Sector 59,Noida Sector 62,2,No,
-Line3,Noida Sector 62,Noida Electronic City,3,No,
-Line3,Noida Electronic City,,0,No,
-Line8,Krishna Park Extn,Janakpuri West,2,No,
-Line8,Janakpuri West,Dabri Mor,5,Yes,Line3
-Line8,Dabri Mor,Dashrathpuri,5,No,
-Line8,Dashrathpuri,Palam,5,No,
-Line8,Palam,Sadar Bazar Cantonment,4,No,
-Line8,Sadar Bazar Cantonment,Terminal 1 IGI Airport,2,No,
-Line8,Terminal 1 IGI Airport,Shankar Vihar,2,No,
-Line8,Shankar Vihar,Vasant Vihar,3,No,
-Line8,Vasant Vihar,Munirka,2,No,
-Line8,Munirka,RK Puram,3,No,
-Line8,RK Puram,IIT,2,No,
-Line8,IIT,Hauz Khas,2,No,
-Line8,Hauz Khas,Panchsheel Park,2,No,
-Line8,Panchsheel Park,Chirag Delhi,2,No,
-Line8,Chirag Delhi,Greater Kailash,3,No,
-Line8,Greater Kailash,Nehru Enclave,2,No,
-Line8,Nehru Enclave,Kalkaji Mandir,3,No,
-Line8,Kalkaji Mandir,Okhla NSIC,2,No,
-Line8,Okhla NSIC,Sukhdev Vihar,2,No,
-Line8,Sukhdev Vihar,Jamia Millia Islamia,2,No,
-Line8,Jamia Millia Islamia,Okhla Vihar,2,No,
-Line8,Okhla Vihar,Jasola Vihar Shaheen Bagh,2,No,
-Line8,Jasola Vihar Shaheen Bagh,Kalindi Kunj,2,No,
-Line8,Kalindi Kunj,Okhla Bird Sanctuary,2,No,
-Line8,Okhla Bird Sanctuary,Botanical Garden,3,No,
-Line8,Botanical Garden,,0,Yes,Line3
+Line3,Dwarka Sector 21,Dwarka Sector 8,3,No,,1.7
+Line3,Dwarka Sector 8,Dwarka Sector 9,2,No,,1
+Line3,Dwarka Sector 9,Dwarka Sector 10,2,No,,1.1
+Line3,Dwarka Sector 10,Dwarka Sector 11,2,No,,1
+Line3,Dwarka Sector 11,Dwarka Sector 12,3,No,,1.1
+Line3,Dwarka Sector 12,Dwarka Sector 13,3,No,,0.9
+Line3,Dwarka Sector 13,Dwarka Sector 14,2,No,,0.9
+Line3,Dwarka Sector 14,Dwarka,2,No,,1.4
+Line3,Dwarka,Dwarka Mor,3,No,,1.1
+Line3,Dwarka Mor,Nawada,2,No,,1.2
+Line3,Nawada,Uttam Nagar West,2,No,,1.1
+Line3,Uttam Nagar West,Uttam Nagar East,2,No,,0.8
+Line3,Uttam Nagar East,Janakpuri West,3,No,,1.5
+Line3,Janakpuri West,Janakpuri East,2,Yes,Line8,0.9
+Line3,Janakpuri East,Tilak Nagar,3,No,,1
+Line3,Tilak Nagar,Subhash Nagar,2,No,,0.8
+Line3,Subhash Nagar,Tagore Garden,5,No,,1
+Line3,Tagore Garden,Rajouri Garden,2,No,,1.1
+Line3,Rajouri Garden,Ramesh Nagar,3,No,,0.9
+Line3,Ramesh Nagar,Moti Nagar,2,No,,1
+Line3,Moti Nagar,Kirti Nagar,3,No,,0.8
+Line3,Kirti Nagar,Shadipur,2,No,,0.9
+Line3,Shadipur,Patel Nagar,2,No,,1.3
+Line3,Patel Nagar,Rajendra Place,2,No,,2.4
+Line3,Rajendra Place,Karol Bagh,5,No,,0.4
+Line3,Karol Bagh,Jhandewalan,2,No,,1.1
+Line3,Jhandewalan,Rk Ashram Marg,3,No,,0.9
+Line3,Rk Ashram Marg,Rajiv Chowk,2,No,,1.5
+Line3,Rajiv Chowk,Barakhamba Road,2,No,,0.6
+Line3,Barakhamba Road,Mandi House,3,No,,1.1
+Line3,Mandi House,Supreme Court,3,No,,0.8
+Line3,Supreme Court,Indraprastha,2,No,,0.8
+Line3,Indraprastha,Yamuna Bank,5,No,,1.8
+Line4,Yamuna Bank,Laxmi Nagar,2,Yes,Line3,1.1
+Line4,Laxmi Nagar,Nirman Vihar,2,No,,1.4
+Line4,Nirman Vihar,Preet Vihar,2,No,,0.9
+Line4,Preet Vihar,Karkarduma,2,No,,1.2
+Line4,Karkarduma,Anand Vihar Isbt,2,No,,1.1
+Line4,Anand Vihar Isbt,Kaushambi,2,No,,0.6
+Line4,Kaushambi,Vaishali,2,No,,1.6
+Line4,Vaishali,,0,No,,
+Line3,Yamuna Bank,Akshardham,2,Yes,Line4,1.3
+Line3,Akshardham,Mayur Vihar Phase 1,3,No,,2.1
+Line3,Mayur Vihar Phase 1,Mayur Vihar Extn,2,No,,1.4
+Line3,Mayur Vihar Extn,New Ashok Nagar,3,No,,0.9
+Line3,New Ashok Nagar,Noida Sector 15,3,No,,18.4
+Line3,Noida Sector 15,Noida Sector 16,2,No,,1.7
+Line3,Noida Sector 16,Noida Sector 18,2,No,,3.1
+Line3,Noida Sector 18,Botanical Garden,2,No,,19
+Line3,Botanical Garden,Golf Course,2,Yes,Line8,1.1
+Line3,Golf Course,Noida City Centre,2,No,,1.3
+Line3,Noida City Centre,Noida Sector 34,2,No,,7
+Line3,Noida Sector 34,Noida Sector 52,2,No,,7.3
+Line3,Noida Sector 52,Noida Sector 61,3,No,,4.3
+Line3,Noida Sector 61,Noida Sector 59,6,No,,4.3
+Line3,Noida Sector 59,Noida Sector 62,2,No,,2.3
+Line3,Noida Sector 62,Noida Electronic City,3,No,,7
+Line3,Noida Electronic City,,0,No,,
+Line8,Krishna Park Extn,Janakpuri West,2,No,,21
+Line8,Janakpuri West,Dabri Mor,5,Yes,Line3,4.5
+Line8,Dabri Mor,Dashrathpuri,5,No,,5.2
+Line8,Dashrathpuri,Palam,5,No,,1.5
+Line8,Palam,Sadar Bazar Cantonment,4,No,,3.1
+Line8,Sadar Bazar Cantonment,Terminal 1 Igi Airport,2,No,,1.7
+Line8,Terminal 1 Igi Airport,Shankar Vihar,2,No,,1.8
+Line8,Shankar Vihar,Vasant Vihar,3,No,,2
+Line8,Vasant Vihar,Munirka,2,No,,1.3
+Line8,Munirka,Rk Puram,3,No,,1.3
+Line8,Rk Puram,Iit,2,No,,0.9
+Line8,Iit,Hauz Khas,2,No,,1.3
+Line8,Hauz Khas,Panchsheel Park,2,No,,1.4
+Line8,Panchsheel Park,Chirag Delhi,2,No,,0.9
+Line8,Chirag Delhi,Greater Kailash,3,No,,0.9
+Line8,Greater Kailash,Nehru Enclave,2,No,,1.3
+Line8,Nehru Enclave,Kalkaji Mandir,3,No,,0.8
+Line8,Kalkaji Mandir,Okhla Nsic,2,No,,0.8
+Line8,Okhla Nsic,Sukhdev Vihar,2,No,,1.2
+Line8,Sukhdev Vihar,Jamia Millia Islamia,2,No,,1.1
+Line8,Jamia Millia Islamia,Okhla Vihar,2,No,,0.6
+Line8,Okhla Vihar,Jasola Vihar Shaheen Bagh,2,No,,1.8
+Line8,Jasola Vihar Shaheen Bagh,Kalindi Kunj,2,No,,1.4
+Line8,Kalindi Kunj,Okhla Bird Sanctuary,2,No,,1.6
+Line8,Okhla Bird Sanctuary,Botanical Garden,3,No,,1.8
+Line8,Botanical Garden,,0,Yes,Line3,
