@@ -37,6 +37,9 @@ def travel_time(line, start, end): # Both stations should be on same line
     count = False
     reverse = detect_reverse(line, start, end)
 
+    if start == end:
+        return 0
+
     if not reverse:
         for stn in line:
             if stn[1] == start:
@@ -68,6 +71,9 @@ def travel_dist(line, start, end): # Both stations should be on the same line
     dist = 0
     count = False
     reverse = detect_reverse(line, start, end)
+
+    if start == end:
+        return 0
 
     if not reverse:
         for stn in line:
@@ -260,10 +266,10 @@ def journey_planner(current_time, current_station, final_station, isNext=False):
         print(colour_text(f'Wait for {wait_time} minutes. Next metro will arrive at {next_arrival}', 'magenta'))
         if isNext: # Acts like get_next_metro_time()
             return
-        print(colour_text(f'You will have to take 1 interchange at {best_interchange} for switching to {final_line}', 'green'))
 
         arrival_at_ic = now_minutes + wait_time + travel_time(lines[curr_line], current_station, best_interchange)
         print(colour_text(f'Estimated arrival time at {best_interchange} is {min_to_str(arrival_at_ic)}', 'magenta'))
+        print(colour_text(f'You will have to take 1 interchange at {best_interchange} for switching to {final_line}', 'green'))
 
         reverse_second_leg = detect_reverse(lines[final_line], best_interchange, final_station)
         next_board_from_ic = get_next_metro_time(min_to_str(arrival_at_ic + interchange_time), best_interchange, lines[final_line], reverse_second_leg)
@@ -362,10 +368,8 @@ def CLI():
 # Testing and Main Code
 def _test():
     try:
-        #journey_planner('08:30', 'Dwarka Mor', 'Okhla Nsic') 
-        #journey_planner('08:07', 'Janakpuri West', 'Botanical Garden')
+        #print(get_next_metro_time('06:00', 'Dwarka Sector 21', 'Line3'))
         pass
-        #print(smart_line_finder('Janakpuri West', 'Janakpuri East'))
 
     except AssertionError:
         print("AssertionError in one of the testcases")
