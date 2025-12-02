@@ -35,7 +35,7 @@ A Python-based project that calculates the fastest route between two Delhi Metro
 Run the main script:
 
 ```bash
-python journey_planner.py
+python __main__.py
 ```
 
 Example interaction:
